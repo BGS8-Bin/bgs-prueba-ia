@@ -1,4 +1,4 @@
-import { PRODUCTOS, precioConIva } from "@/lib/productos";
+import { disponibles, precioConIva } from "@/lib/productos";
 
 export default function Home() {
   return (
@@ -6,11 +6,9 @@ export default function Home() {
       <h1>Tienda de prueba</h1>
       <p>Sistema ficticio para probar «Resolver con IA» de BGS. No hay datos reales.</p>
       <ul>
-        {PRODUCTOS.map((p) => (
+        {disponibles().map((p) => (
           <li key={p.id}>
-            {p.nombre}: ${precioConIva(p.precio).toFixed(2)} con IVA
-            {p.existencias === 0 ? " (agotado)" : ""}
-          </li>
+            {p.nombre}: ${precioConIva(p.precio).toFixed(2)} con IVA          </li>
         ))}
       </ul>
     </main>
